@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Text Extractor</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h1 class="text-center">OCR Text Extractor</h1>
+                    </div>
+                    <div class="card-body">
+                        {% with messages = get_flashed_messages() %}
+                            {% if messages %}
+                                <div class="alert alert-warning">
+                                    {% for message in messages %}
+                                        {{ message }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="file" class="form-label">Select Image or Document</label>
+                                <input type="file" class="form-control" id="file" name="file" 
+                                       accept=".png,.jpg,.jpeg,.gif,.bmp,.tiff,.pdf" required>
+                                <div class="form-text">Supported formats: PNG, JPG, JPEG, GIF, BMP, TIFF, PDF</div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Extract Text</button>
+                            </div>
+                        </form>
+                        
+                        <div class="mt-4">
+                            <h5>Sample Images for Testing:</h5>
+                            <ul>
+                                <li>Screenshots of text</li>
+                                <li>Scanned documents</li>
+                                <li>Photos of signs or books</li>
+                                <li>Business cards</li>
+                                <li>Receipts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
